@@ -1,0 +1,34 @@
+<?php
+declare(strict_types=1);
+
+/*
+ * Name: Curtis Kafui Wuver
+ * Student ID: 22480272
+ * Question 2: Inheritance - FoodItem
+ */
+
+class FoodItem extends Product
+{
+    public function __construct(
+        string $name,
+        float $price,
+        string $sku,
+        private string $expiryDate
+    ) {
+        parent::__construct($name, $price, $sku);
+        $date = DateTime::createFromFormat("Y-m-d", $expiryDate);
+        if ($date === false || $date->format("Y-m-d") !== $expiryDate) {
+            throw new InvalidArgumentException("Expiry date must be in Y-m-d format");
+        }
+    }
+
+    public function isExpired(string $today): bool
+    {
+        return $this->expiryDate < $today;
+    }
+
+    public function getSummary(): string
+    {
+        return parent::getSummary() . " | Expires: " . $this->expiryDate;
+    }
+}
